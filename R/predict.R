@@ -19,8 +19,9 @@ predict.cre <- function(object, X, ...) {
   } else {
     rules_matrix <- generate_rules_matrix(X, object$rules)
     rownames(object$CATE) <- object$CATE$Rule
-    ite_pred <- rules_matrix %*% as.matrix(object$CATE[2:nrow(object$CATE),]["Estimate"])
-                + object$CATE$Estimate[1]
+    ite_pred <- rules_matrix %*%
+      as.matrix(object$CATE[2:nrow(object$CATE), ]["Estimate"]) +
+      object$CATE$Estimate[1]
   }
   return(ite_pred)
 }
