@@ -1,7 +1,8 @@
 # CRE (develop)
 
-## Changed
-*   
+## Bug fixes
+* Fix `predict.cre()` to include the baseline treatment-effect term when causal
+  rules are selected.
 
 # CRE 0.2.7 (2024-10-19)
 
