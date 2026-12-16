@@ -1,3 +1,24 @@
+## Submission (CRE 0.2.8)
+
+This is a patch release that fixes a bug in `predict.cre()`: when causal
+rules were selected, the intercept (average treatment effect) was dropped
+from the predicted individual treatment effects because the addition
+operator was placed at the start of a new line. Regression tests have been
+added.
+
+## R CMD check results
+
+0 errors | 0 warnings | 0 notes
+
+## Reverse dependencies
+
+There are currently no reverse dependencies.
+
+Best regards,
+Falco Joannes Bargagli Stoffi
+
+---
+
 Resubmission (October 17, 2024):
 
 We would like to express our gratitude for your efforts in reviewing the CRE 0.2.7 package. Based on Kurt Hornik's recommendations, we have removed the affiliation from the Author field and rebuilt the package using the current version of R.
