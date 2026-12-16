@@ -1,8 +1,14 @@
-# CRE (develop)
+# CRE 0.2.8
 
 ## Bug fixes
-* Fix `predict.cre()` to include the baseline treatment-effect term when causal
-  rules are selected.
+* Fix `predict.cre()` to include the baseline treatment-effect term (ATE) when
+  causal rules are selected. Since version 0.2.5 the intercept was dropped,
+  shifting all predicted individual treatment effects by the estimated ATE.
+  Rule discovery and the `CATE` table (ATE/AATE estimates, confidence
+  intervals, p-values) were not affected. Reported by Kwonsang Lee.
+
+## Changed
+* Updated the GitHub Actions R-CMD-check workflow to r-lib/actions v2.
 
 # CRE 0.2.7 (2024-10-19)
 
