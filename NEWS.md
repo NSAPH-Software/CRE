@@ -22,6 +22,9 @@
 
 ## Changed
 * Updated the GitHub Actions R-CMD-check workflow to r-lib/actions v2.
+* Tests no longer compare against numbers recorded with xgboost 1.x, which
+  differ under xgboost >= 3.0; they check validity and reproducibility instead.
+  CI runs the full test suite again.
 
 # CRE 0.2.7 (2024-10-19)
 

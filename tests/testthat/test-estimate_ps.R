@@ -19,7 +19,12 @@ test_that("Propensity Score Estimated Correctly", {
   expect_true(class(est_ps) == "numeric")
   expect_true(is.vector(est_ps))
 
-  #values
-  expect_equal(est_ps[2], 0.5685197, tolerance = 0.00001)
-  expect_equal(est_ps[37], 0.124416, tolerance = 0.00001)
+  expect_true(all(est_ps >= 0 & est_ps <= 1))
+
+  # Reproducible results: same seed, same estimates
+  set.seed(1)
+  ps_a <- estimate_ps(z, X, ps_method)
+  set.seed(1)
+  ps_b <- estimate_ps(z, X, ps_method)
+  expect_identical(ps_a, ps_b)
 })

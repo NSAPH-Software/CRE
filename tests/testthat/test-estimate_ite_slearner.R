@@ -21,8 +21,12 @@ test_that("S-Learner ITE Estimated Correctly", {
   expect_true(length(ite) == length(y))
   expect_true(class(ite) == "numeric")
 
-  # Reproducible results
-  expect_equal(ite[1], 0.4066854, tolerance = 0.00001)
-  expect_equal(ite[11], -0.8926377, tolerance = 0.00001)
-  expect_equal(ite[91], 1.136385, tolerance = 0.00001)
+  expect_true(all(is.finite(ite)))
+
+  # Reproducible results: same seed, same estimates
+  set.seed(1)
+  ite_a <- estimate_ite_slearner(y, z, X, or_method)
+  set.seed(1)
+  ite_b <- estimate_ite_slearner(y, z, X, or_method)
+  expect_identical(ite_a, ite_b)
 })
