@@ -5,7 +5,12 @@
   causal rules are selected. Since version 0.2.5 the intercept was dropped,
   shifting all predicted individual treatment effects by the estimated ATE.
   Rule discovery and the `CATE` table (ATE/AATE estimates, confidence
-  intervals, p-values) were not affected. Reported by Kwonsang Lee.
+  intervals, p-values) were not affected by this bug. Reported by Kwonsang Lee.
+* Fix the ATE p-value reported in the `CATE` table when `B = 1`: it was the
+  standard error of the ATE instead of its p-value.
+* README Example 2 now passes estimated ITEs (difference between predictions
+  under treatment and control, with treatment-covariate interactions) to the
+  `ite` argument, instead of predicted outcomes.
 
 ## Changed
 * Updated the GitHub Actions R-CMD-check workflow to r-lib/actions v2.

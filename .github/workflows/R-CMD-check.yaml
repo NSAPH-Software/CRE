@@ -61,3 +61,11 @@ jobs:
           args: 'c("--no-manual", "--as-cran")'
           error-on: '"warning"'
           upload-snapshots: true
+
+      - name: Upload source package
+        if: matrix.config.os == 'ubuntu-24.04' && matrix.config.r == 'release'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CRE-source-package
+          path: check/*.tar.gz
+          if-no-files-found: error
