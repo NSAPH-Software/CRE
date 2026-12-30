@@ -4,7 +4,16 @@
 \alias{select_rules}
 \title{Select rules}
 \usage{
-select_rules(rules_matrix, rules, ite, stability_selection, cutoff, pfer, B)
+select_rules(
+  rules_matrix,
+  rules,
+  ite,
+  stability_selection,
+  cutoff,
+  pfer,
+  B,
+  subsample = 0.5
+)
 }
 \arguments{
 \item{rules_matrix}{The rules matrix.}
@@ -22,6 +31,9 @@ the stability scores. Only for stability selection.}
 falsely selected rules). Only for stability selection.}
 
 \item{B}{Number of bootstrap samples.}
+
+\item{subsample}{Bootstrap ratio subsample for vanilla stability selection
+(default: 0.5).}
 }
 \value{
 A minimal set of rules linearly decomposing the CATE.

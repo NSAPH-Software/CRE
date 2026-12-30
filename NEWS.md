@@ -11,6 +11,15 @@
 * README Example 2 now passes estimated ITEs (difference between predictions
   under treatment and control, with treatment-covariate interactions) to the
   `ite` argument, instead of predicted outcomes.
+* Fix `predict.cre()` when `intervention_vars` is set: rules were evaluated on
+  the wrong columns of `X`.
+* Fix T-Poisson ITE estimation with an `offset`: it always stopped with an
+  "offset variable is not observed" error, and the documented
+  `hyper_params$offset` was ignored.
+* Fix an error in `cre()` when exactly one candidate rule is left before the
+  correlation filter (e.g. `max_rules = 1`).
+* The `subsample` hyper parameter is now used by vanilla stability selection,
+  as documented (previously fixed at 0.5; the default is unchanged).
 
 ## Changed
 * Updated the GitHub Actions R-CMD-check workflow to r-lib/actions v2.

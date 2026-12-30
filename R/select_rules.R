@@ -15,6 +15,8 @@
 #' @param pfer Upper bound for the per-family error rate (tolerated amount of
 #' falsely selected rules). Only for stability selection.
 #' @param B Number of bootstrap samples.
+#' @param subsample Bootstrap ratio subsample for vanilla stability selection
+#' (default: 0.5).
 #'
 #' @return
 #' A minimal set of rules linearly decomposing the CATE.
@@ -22,7 +24,8 @@
 #' @keywords internal
 #'
 select_rules <- function(rules_matrix, rules, ite,
-                         stability_selection, cutoff, pfer, B) {
+                         stability_selection, cutoff, pfer, B,
+                         subsample = 0.5) {
 
   logger::log_debug("Selecting rules...")
 
@@ -43,7 +46,6 @@ select_rules <- function(rules_matrix, rules, ite,
       stability_scores <- rep(0, M)
       ite_mean <- mean(ite)
       for (i in 1:B) {
-        subsample <- 0.5
         indices <- sample(1:nrow(R),
                           size = round(nrow(R) * subsample),
                           replace = FALSE)

@@ -54,7 +54,8 @@ discover_rules <- function(X, ite, method_params, hyper_params) {
                         getElement(hyper_params, "stability_selection"),
                         getElement(hyper_params, "cutoff"),
                         getElement(hyper_params, "pfer"),
-                        getElement(hyper_params, "B"))
+                        getElement(hyper_params, "B"),
+                        getElement(hyper_params, "subsample"))
   rules <- as.character(rules)
   M_select1 <- length(rules)
 

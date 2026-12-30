@@ -153,6 +153,9 @@ cre <- function(y, z, X,
   ite_inf <- inference$ite
 
   intervention_vars <- getElement(hyper_params, "intervention_vars")
+  # `offset` is documented as a hyper parameter; also accept it in method_params
+  offset <- getElement(hyper_params, "offset")
+  if (is.null(offset)) offset <- getElement(method_params, "offset")
 
   # Discovery ------------------------------------------------------------------
   logger::log_info("Starting rules discovery...")
@@ -165,7 +168,7 @@ cre <- function(y, z, X,
                           ite_method = getElement(method_params, "ite_method"),
                           learner_ps = getElement(method_params, "learner_ps"),
                           learner_y = getElement(method_params, "learner_y"),
-                          offset = getElement(method_params, "offset"))
+                          offset = offset)
   } else {
     logger::log_info("Using the provided ITE estimations...")
   }
@@ -198,7 +201,7 @@ cre <- function(y, z, X,
                             ite_method = getElement(method_params, "ite_method"),
                             learner_ps = getElement(method_params, "learner_ps"),
                             learner_y = getElement(method_params, "learner_y"),
-                            offset = getElement(method_params, "offset"))
+                            offset = offset)
   } else {
     logger::log_info("Skipped generating ITE.",
                      "The provided ITE will be used.")
