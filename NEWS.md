@@ -13,13 +13,12 @@
   `ite` argument, instead of predicted outcomes.
 * Fix `predict.cre()` when `intervention_vars` is set: rules were evaluated on
   the wrong columns of `X`.
-* Fix T-Poisson ITE estimation with an `offset`: it always stopped with an
-  "offset variable is not observed" error, and the documented
-  `hyper_params$offset` was ignored.
+* Fix T-Poisson ITE estimation with an `offset`: the documented
+  `hyper_params$offset` was ignored (the model was fitted without offset), and
+  an offset passed in `method_params` stopped with an "offset variable is not
+  observed" error.
 * Fix an error in `cre()` when exactly one candidate rule is left before the
   correlation filter (e.g. `max_rules = 1`).
-* The `subsample` hyper parameter is now used by vanilla stability selection,
-  as documented (previously fixed at 0.5; the default is unchanged).
 
 ## Changed
 * Updated the GitHub Actions R-CMD-check workflow to r-lib/actions v2.

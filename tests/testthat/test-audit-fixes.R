@@ -29,3 +29,15 @@ test_that("estimate_ite_tpoisson accepts a matrix and an offset", {
   expect_length(ite, n)
   expect_true(all(is.finite(ite)))
 })
+
+test_that("predict still accepts X already restricted to the intervention variables", {
+  X <- data.frame(c = c(1, 1, 1, 0), b = c(0, 0, 1, 1))
+  object <- structure(list(
+    rules = c("X[,1]>0.5", "X[,2]>0.5"),
+    CATE = data.frame(Rule = c("(ATE)", "c>0.5", "b>0.5"),
+                      Estimate = c(1, 2, -3)),
+    hyper_params = list(intervention_vars = c("c", "b"))
+  ), class = "cre")
+  expect_equal(as.numeric(predict(object, X)),
+               1 + 2 * (X$c > 0.5) - 3 * (X$b > 0.5))
+})
