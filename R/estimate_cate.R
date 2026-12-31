@@ -42,7 +42,7 @@ estimate_cate <- function(rules_matrix, rules_explicit, ite, B=1, subsample=1) {
                               Estimate = ate_coeff[1],
                               CI_lower = ate_ci[1],
                               CI_upper = ate_ci[2],
-                              P_Value = ate_coeff[2])
+                              P_Value = ate_coeff[1, "Pr(>|t|)"])
     if (length(rules_explicit) == 0) {
       result <- ate_summary
     } else {

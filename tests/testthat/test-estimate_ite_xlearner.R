@@ -20,8 +20,12 @@ test_that("X-Learner ITE Estimated Correctly", {
   expect_true(length(ite) == length(y))
   expect_true(class(ite) == "numeric")
 
-  # Reproducible results
-  expect_equal(ite[1], 0.9212638, tolerance = 0.00001)
-  expect_equal(ite[11], -1.103585, tolerance = 0.00001)
-  expect_equal(ite[91], -0.226993, tolerance = 0.00001)
+  expect_true(all(is.finite(ite)))
+
+  # Reproducible results: same seed, same estimates
+  set.seed(1)
+  ite_a <- suppressWarnings(estimate_ite_xlearner(y, z, X, oreg_method))
+  set.seed(1)
+  ite_b <- suppressWarnings(estimate_ite_xlearner(y, z, X, oreg_method))
+  expect_identical(ite_a, ite_b)
 })

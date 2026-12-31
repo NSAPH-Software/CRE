@@ -144,9 +144,11 @@ dataset <- generate_cre_dataset(n = 2000,
   z <- dataset[["z"]]
   X <- dataset[["X"]]
 
-# personalized ITE estimation (S-Learner with Linear Regression)
-model <- lm(y ~., data = data.frame(y = y, X = X, z = z))
-ite_pred <- predict(model, newdata = data.frame(X = X, z = z))
+# personalized ITE estimation (S-Learner with Linear Regression,
+# including treatment-covariate interactions)
+model <- lm(y ~ z * ., data = data.frame(y = y, z = z, X))
+ite_pred <- predict(model, newdata = data.frame(z = 1, X)) -
+            predict(model, newdata = data.frame(z = 0, X))
 
 cre_results <- cre(y, z, X, ite = ite_pred)
 summary(cre_results)
