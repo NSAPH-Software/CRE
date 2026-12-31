@@ -19,6 +19,10 @@ filter_correlated_rules <- function(rules_matrix, rules_list, t_corr) {
 
   # Identify correlated rules
   nrules <- length(rules_list)
+  if (nrules < 2) {
+    logger::log_debug("Done with filtering correlated rules.")
+    return(rules_matrix)
+  }
   ind <- 1:nrules
   C <- stats::cor(rules_matrix)
   elim <- c()

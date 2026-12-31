@@ -18,6 +18,7 @@
 #' @keywords internal
 #'
 estimate_ite_tpoisson <- function(y, z, X, offset) {
+  X <- as.data.frame(X)
   X_names <- names(X)
   if (!is.null(offset)) {
     if (!(offset %in% X_names)) {

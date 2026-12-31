@@ -1,7 +1,30 @@
-# CRE (develop)
+# CRE 0.2.8
+
+## Bug fixes
+* Fix `predict.cre()` to include the baseline treatment-effect term (ATE) when
+  causal rules are selected. Since version 0.2.5 the intercept was dropped,
+  shifting all predicted individual treatment effects by the estimated ATE.
+  Rule discovery and the `CATE` table (ATE/AATE estimates, confidence
+  intervals, p-values) were not affected by this bug. Reported by Kwonsang Lee.
+* Fix the ATE p-value reported in the `CATE` table when `B = 1`: it was the
+  standard error of the ATE instead of its p-value.
+* README Example 2 now passes estimated ITEs (difference between predictions
+  under treatment and control, with treatment-covariate interactions) to the
+  `ite` argument, instead of predicted outcomes.
+* Fix `predict.cre()` when `intervention_vars` is set: rules were evaluated on
+  the wrong columns of `X`.
+* Fix T-Poisson ITE estimation with an `offset`: the documented
+  `hyper_params$offset` was ignored (the model was fitted without offset), and
+  an offset passed in `method_params` stopped with an "offset variable is not
+  observed" error.
+* Fix an error in `cre()` when exactly one candidate rule is left before the
+  correlation filter (e.g. `max_rules = 1`).
 
 ## Changed
-*   
+* Updated the GitHub Actions R-CMD-check workflow to r-lib/actions v2.
+* Tests no longer compare against numbers recorded with xgboost 1.x, which
+  differ under xgboost >= 3.0; they check validity and reproducibility instead.
+  CI runs the full test suite again.
 
 # CRE 0.2.7 (2024-10-19)
 
