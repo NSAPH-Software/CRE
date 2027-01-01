@@ -33,7 +33,9 @@ estimate_cate <- function(rules_matrix, rules_explicit, ite, B=1, subsample=1) {
 
   "%>%" <- magrittr::"%>%"
 
-  if (B == 1){
+  # Subsamples holding all the units would all give the same estimate
+  n_subsample <- round(length(ite) * subsample)
+  if (B == 1 || n_subsample == length(ite)) {
     # Estimate ATE (if No Rules Selected)
     ate_model <- stats::lm(ite ~ 1)
     ate_coeff <- summary(ate_model)$coefficients
@@ -73,7 +75,7 @@ estimate_cate <- function(rules_matrix, rules_explicit, ite, B=1, subsample=1) {
     models <- NULL
     for (i in 1:B) {
       index <- sample(length(ite),
-                      size = round(length(ite)*subsample),
+                      size = n_subsample,
                       replace = FALSE)
       ite_ <- ite[index]
       if (length(rules_explicit) > 0) {
@@ -92,7 +94,10 @@ estimate_cate <- function(rules_matrix, rules_explicit, ite, B=1, subsample=1) {
     result <- result[order(match(result$Rule, rules_explicit_)), ]
 
     Mean_Estimate <- result[,2][,1]
-    Std_Dev_Estimate <- result[,2][,2]
+    # The spread between subsamples of b out of n units, drawn without
+    # replacement, is sqrt((n - b) / b) times the standard error for n units
+    Std_Dev_Estimate <- result[,2][,2] *
+      sqrt(n_subsample / (length(ite) - n_subsample))
     result$t <- Mean_Estimate / Std_Dev_Estimate
     result$p_value <- 2 * (1 - pt(abs(result$t),
                                   length(ite) - nrow(result)))
