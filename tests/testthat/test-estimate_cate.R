@@ -181,3 +181,15 @@ test_that("CATE Estimation Runs Correctly (test 2/2)", {
                             ite_inf, B, subsample)
   expect_true(class(cate_inf) == "data.frame")
 })
+
+
+test_that("CATE confidence intervals do not depend on the subsample ratio", {
+  set.seed(2021)
+  ite <- 1 + stats::rnorm(1000)
+  expected <- unname(diff(stats::confint(stats::lm(ite ~ 1))[1, ]))
+
+  for (subsample in c(0.1, 0.5, 0.8, 1)) {
+    ate <- estimate_cate(NA, c(), ite, B = 400, subsample = subsample)
+    expect_equal(ate$CI_upper - ate$CI_lower, expected, tolerance = 0.15)
+  }
+})
